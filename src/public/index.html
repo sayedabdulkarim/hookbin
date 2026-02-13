@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hookbin - Webhook Tester</title>
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/cnq-first/image/upload/v1699104437/Abdul_dekwwr.jpg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <h1>hookbin</h1>
+        <span class="made-by">&#9829; by Sayed Abdul Karim</span>
+      </div>
+      <p class="subtitle">Receive & inspect webhooks in real-time</p>
+    </header>
+
+    <main class="hero">
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">1</span>
+          <p>Create a unique URL</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">2</span>
+          <p>Send webhooks to it</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">3</span>
+          <p>Inspect requests in real-time</p>
+        </div>
+      </div>
+
+      <button id="create-btn" class="btn-primary">Create New Bin</button>
+      <p class="note">Bins expire after 24 hours</p>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('create-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('create-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating...';
+
+      try {
+        const res = await fetch('/api/bins', { method: 'POST' });
+        const data = await res.json();
+        window.location.href = `/b/${data.id}`;
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Create New Bin';
+        alert('Failed to create bin. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>

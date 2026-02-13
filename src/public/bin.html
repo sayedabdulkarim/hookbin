@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hookbin - Bin Dashboard</title>
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/cnq-first/image/upload/v1699104437/Abdul_dekwwr.jpg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <a href="/" class="logo">hookbin</a>
+        <span class="made-by">&#9829; by Sayed Abdul Karim</span>
+      </div>
+      <span id="status" class="status status-connecting">connecting...</span>
+    </header>
+
+    <div class="bin-info">
+      <label>Your webhook URL</label>
+      <div class="url-box">
+        <code id="webhook-url"></code>
+        <button id="copy-btn" class="btn-copy" title="Copy URL">Copy</button>
+      </div>
+    </div>
+
+    <div class="requests-header">
+      <h2>Requests <span id="request-count" class="badge">0</span></h2>
+    </div>
+
+    <div id="empty-state" class="empty-state">
+      <p>No requests yet. Send a webhook to the URL above.</p>
+      <pre class="example-curl" id="example-curl"></pre>
+    </div>
+
+    <div id="requests-list" class="requests-list"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
