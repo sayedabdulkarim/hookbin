@@ -2,6 +2,8 @@
 
 Receive & inspect webhooks in real-time. A self-hosted alternative to webhook.site.
 
+**Live:** [hookbin-production.up.railway.app](https://hookbin-production.up.railway.app)
+
 Built by **Sayed Abdul Karim**
 
 ## Features
@@ -19,7 +21,7 @@ Built by **Sayed Abdul Karim**
 - **Database:** SQLite (better-sqlite3)
 - **Real-time:** Server-Sent Events (SSE)
 - **Frontend:** Vanilla HTML/CSS/JS
-- **Deploy:** Docker + Railway
+- **Deploy:** Railway
 
 ## Quick Start
 
