@@ -50,19 +50,6 @@ curl -X POST http://localhost:3000/w/{your-bin-id} \
   -d '{"event":"test","data":"hello"}'
 ```
 
-## Deploy to Railway
-
-1. Push code to GitHub
-2. Connect your repo on [Railway](https://railway.app)
-3. Railway auto-deploys on every push
-
-## Docker
-
-```bash
-docker build -t hookbin .
-docker run -p 3000:3000 hookbin
-```
-
 ## Environment Variables
 
 | Variable | Default | Description |
